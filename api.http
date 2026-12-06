@@ -1,0 +1,79 @@
+@api = http://localhost:3000/api
+
+### Saúde da API
+GET {{api}}/health
+
+### Listar doadores
+GET {{api}}/doadores
+
+### Buscar um doador
+GET {{api}}/doadores/1
+
+### Buscar doador que não existe (espera 404)
+GET {{api}}/doadores/999
+
+### Cadastrar doador (espera 201)
+POST {{api}}/doadores
+Content-Type: application/json
+
+{ "nome": "Beatriz Ramos", "email": "beatriz@exemplo.com" }
+
+### Cadastrar sem nome (espera 400)
+POST {{api}}/doadores
+Content-Type: application/json
+
+{ "email": "sem.nome@exemplo.com" }
+
+### Cadastrar com e-mail repetido (espera 409)
+POST {{api}}/doadores
+Content-Type: application/json
+
+{ "nome": "Ana S.", "email": "ana.souza@exemplo.com" }
+
+### Editar doador (espera 200)
+PUT {{api}}/doadores/2
+Content-Type: application/json
+
+{ "nome": "Carlos Lima", "email": "carlos.lima@exemplo.com", "telefone": "(11) 95555-0000" }
+
+### Excluir doador que tem doações (espera 409)
+DELETE {{api}}/doadores/1
+
+### Catálogo de itens
+GET {{api}}/itens
+
+### Listar doações
+GET {{api}}/doacoes
+
+### Registrar doação com itens (espera 201)
+POST {{api}}/doacoes
+Content-Type: application/json
+
+{
+  "id_doador": 2,
+  "data_doacao": "2026-10-28",
+  "observacao": "Arrecadação da escola",
+  "itens": [
+    { "id_item": 1, "quantidade": 4 },
+    { "id_item": 6, "quantidade": 6 }
+  ]
+}
+
+### Doação com item repetido (espera 400)
+POST {{api}}/doacoes
+Content-Type: application/json
+
+{
+  "id_doador": 2,
+  "data_doacao": "2026-10-28",
+  "itens": [
+    { "id_item": 1, "quantidade": 4 },
+    { "id_item": 1, "quantidade": 2 }
+  ]
+}
+
+### Doação com doador inexistente (espera 400)
+POST {{api}}/doacoes
+Content-Type: application/json
+
+{ "id_doador": 999, "data_doacao": "2026-10-28", "itens": [{ "id_item": 1, "quantidade": 1 }] }

@@ -58,7 +58,9 @@ router.post("/", async (req, res) => {
       );
     }
     await conexao.commit();
-    res.status(201).json({ id_doacao: resultado.insertId, id_doador, data_doacao, observacao, itens });
+    res
+      .status(201)
+      .json({ id_doacao: resultado.insertId, id_doador, data_doacao, observacao, itens });
   } catch (e) {
     await conexao.rollback();
     if (e.code === "ER_NO_REFERENCED_ROW_2") {
