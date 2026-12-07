@@ -6,13 +6,35 @@ info:
 servers:
   - url: http://localhost:3000/api
 
+security: # vale para todas as rotas
+  - bearerAuth: []
+
 paths:
   /health:
     get:
       summary: Verifica se a API e o banco estão no ar
+      security: [] # pública
       responses:
         "200": { description: API e banco funcionando }
         "500": { description: Banco sem conexão }
+
+  /auth/login:
+    post:
+      summary: Confere e-mail e senha e devolve um token JWT
+      security: [] # pública
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: "#/components/schemas/Login" }
+      responses:
+        "200":
+          description: Login aceito
+          content:
+            application/json:
+              schema: { $ref: "#/components/schemas/LoginResposta" }
+        "400": { description: E-mail ou senha não informados }
+        "401": { description: E-mail ou senha inválidos }
 
   /doadores:
     get:
@@ -121,7 +143,30 @@ paths:
               schema: { $ref: "#/components/schemas/Erro" }
 
 components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+
   schemas:
+    Login:
+      type: object
+      required: [email, senha]
+      properties:
+        email: { type: string, format: email, example: voluntario@exemplo.com }
+        senha: { type: string, example: conectadoa123 }
+
+    LoginResposta:
+      type: object
+      properties:
+        token: { type: string }
+        usuario:
+          type: object
+          properties:
+            nome: { type: string, example: Voluntário Demo }
+            email: { type: string, example: voluntario@exemplo.com }
+
     Erro:
       type: object
       properties:
