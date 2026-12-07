@@ -9,11 +9,15 @@
   <body>
     <header class="topo">
       <a class="marca" href="#/doadores">ConectaDoa</a>
-      <nav aria-label="Principal">
+      <nav aria-label="Principal" hidden>
         <a href="#/doadores">Doadores</a>
         <a href="#/doacoes/nova">Registrar doação</a>
         <a href="#/doacoes">Doações</a>
       </nav>
+      <div id="area-usuario" class="usuario" hidden>
+        <span id="nome-usuario"></span>
+        <button type="button" id="sair" class="secundario">Sair</button>
+      </div>
     </header>
 
     <main id="app"></main>
