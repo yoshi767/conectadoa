@@ -10,6 +10,11 @@ export function validarDoador(dados = {}) {
   return null;
 }
 
+export function validarLogin(dados = {}) {
+  if (!dados.email || !dados.senha) return "Informe e-mail e senha";
+  return null;
+}
+
 const FORMATO_DATA = /^\d{4}-\d{2}-\d{2}$/;
 
 function dataValida(texto) {
